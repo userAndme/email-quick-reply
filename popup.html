@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邮件快速回复助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 标题 -->
+    <h1>📧 邮件回复</h1>
+    
+    <!-- 分类标签栏 -->
+    <div class="category-tabs">
+      <div id="categoryTabsList" class="category-tabs-list"></div>
+      <button id="addCategoryBtn" class="add-category-btn" title="添加分类">
+        + 添加分类
+      </button>
+    </div>
+
+    <!-- 模板列表区域 -->
+    <div id="templateListContainer" class="template-list-container">
+      <div class="empty-state">
+        <div class="empty-state-icon">📝</div>
+        <div class="empty-state-text">请选择或创建一个分类</div>
+      </div>
+    </div>
+
+    <!-- 添加模板按钮（浮动） -->
+    <button id="addTemplateBtn" class="add-template-btn" style="display: none;">
+      + 添加模板
+    </button>
+  </div>
+
+  <!-- 编辑对话框 -->
+  <div id="editDialog" class="dialog" style="display: none;">
+    <div class="dialog-overlay"></div>
+    <div class="dialog-content">
+      <h3 id="dialogTitle"></h3>
+      <div class="form-group">
+        <label id="nameLabel">名称：</label>
+        <input type="text" id="editName" placeholder="请输入名称">
+      </div>
+      <div class="form-group" id="contentGroup" style="display: none;">
+        <label>内容：</label>
+        <textarea id="editContent" placeholder="请输入模板内容..." rows="8"></textarea>
+      </div>
+      <div class="dialog-actions">
+        <button id="cancelEditBtn" class="cancel-btn">取消</button>
+        <button id="saveEditBtn" class="save-btn">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右键菜单 -->
+  <div id="contextMenu" class="context-menu" style="display: none;">
+    <div class="context-menu-item" data-action="edit">✏️ 编辑</div>
+    <div class="context-menu-item" data-action="delete">🗑️ 删除</div>
+  </div>
+
+  <!-- 通知提示 -->
+  <div id="toast" class="toast" style="display: none;"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
